@@ -4,8 +4,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, a fit-out proposal for a nursery owner
-   IDEA the taska's own interior: cream walls, sage dado, purple + orange shapes, oak floor, cove-lit plaster ceiling
-   PICTURE live 3D model of the real 7.32 x 21.34 m floor, with eye-level and look-up-at-ceiling views
+   IDEA the taska's own interior built from the owner's floor plan: cream walls, sage dado, purple + orange shapes, oak floor, cove-lit plaster ceiling
+   PICTURE live 3D model of the 7.32 x 21.34 m floor, with eye-level views of each zone and a look-up-at-ceiling view
    COLOUR cream ground, sage #a3b47f, purple #8a5ca8, orange #f39a1e
    TYPE Fredoka (rounded, like the signage) + Nunito Sans
    LAYOUT canvas full screen; title + views top-left; zone / ceiling panel bottom-left, folds on phone */
@@ -28,7 +28,7 @@ h1{font:700 clamp(22px,3vw,32px)/1.05 Fredoka,sans-serif;letter-spacing:-.01em;m
 .legend{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:min(360px,calc(100vw - 32px));max-height:calc(100svh - 190px);overflow:auto;padding:10px 14px 12px}
 .tabs{display:flex;gap:6px;align-items:center}
 .tabs .fold{margin-left:auto;min-height:36px;padding:4px 10px}
-ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
 li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:13.5px}
 li b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pur);color:#fff;font:600 11px Fredoka,sans-serif}
 #ceil li b{background:var(--or)}
@@ -46,11 +46,12 @@ li small{color:var(--mute);font-size:13px}
 
 <div id="stage"><div id="load">Memuatkan model 3D…</div></div>
 <div class="top">
-  <div class="card title"><h1>House of Baby</h1><div class="sub">Little Khafi Child Care Centre · Tingkat 1 · 7.32 × 21.34 m</div></div>
+  <div class="card title"><h1>House of Baby</h1><div class="sub">Pelan taska unit intermediate · Tingkat 1 · 7.32 × 21.34 m</div></div>
   <div class="card views" id="views">
     <button data-v="model" class="on">Model 3D</button>
-    <button data-v="main">Ruang main</button>
-    <button data-v="belakang">Dari tingkap depan</button>
+    <button data-v="z12">Zon 1–2 tahun</button>
+    <button data-v="tidur">Bilik tidur</button>
+    <button data-v="z34">Zon 3–4 tahun</button>
     <button data-v="siling">Lihat siling</button>
     <button data-v="atas">Pelan atas</button>
   </div>
@@ -60,28 +61,33 @@ li small{color:var(--mute);font-size:13px}
   <div id="body">
   <div id="zon">
     <ol>
-      <li><b>1</b><span><strong>Ruang main & tummy time</strong><small>Tikar lembut, blok foam, cermin rendah, rak bakul bawah tingkap · 7.3 × 4.2 m</small></span></li>
-      <li><b>2</b><span><strong>Bilik tidur bayi</strong><small>8 katil bayi, dinding separuh + kaca supaya cikgu nampak dari luar · 3.6 × 4.8 m</small></span></li>
-      <li><b>3</b><span><strong>Ruang susu & makan</strong><small>Kaunter bancuh susu, sinki, steriliser, peti sejuk, 4 kerusi tinggi, kerusi menyusu</small></span></li>
-      <li><b>4</b><span><strong>Tukar lampin & mandi</strong><small>Meja tukar lampin, tab mandi bayi, rak bakul nama setiap bayi</small></span></li>
-      <li><b>5</b><span><strong>Tangga & tandas sedia ada</strong><small>Rak kasut dan beg di depan pintu masuk tangga</small></span></li>
+      <li><b>1</b><span><strong>Zon aktiviti & tidur 1–2 tahun</strong><small>Mat aktiviti lembut, mainan foam, rak rendah · ±7.32 × 5.5 m bersama bilik tidur</small></span></li>
+      <li><b>2</b><span><strong>Bilik tidur 1–2 tahun</strong><small>9 katil bayi, dinding separuh + kaca menghadap zon aktiviti</small></span></li>
+      <li><b>3</b><span><strong>Zon 3–4 tahun (aktiviti & tidur)</strong><small>3 meja rendah, kabinet tilam sepanjang dinding kiri · ±4.0 × 8.5 m</small></span></li>
+      <li><b>4</b><span><strong>Lorong laluan keselamatan 1.0 m</strong><small>Laluan kosong ke Tangga 1 dan Tangga 2</small></span></li>
+      <li><b>5</b><span><strong>Bilik isolasi</strong><small>Katil kecil dan peti pertolongan cemas untuk anak yang demam</small></span></li>
+      <li><b>6</b><span><strong>Pantri</strong><small>Kaunter L, sinki, dapur, dengan pintu pagar keselamatan</small></span></li>
+      <li><b>7</b><span><strong>Ruang mandi & tukar lampin</strong><small>Meja tukar lampin, sinki dewasa, 2 sinki rendah kanak-kanak</small></span></li>
+      <li><b>8</b><span><strong>Tandas / bilik air</strong><small>2 tandas, masuk dari ruang mandi</small></span></li>
+      <li><b>9</b><span><strong>Tangga 1 & 2</strong><small>Pemadam api dan peti kecemasan di setiap tangga</small></span></li>
     </ol>
-    <div class="note">Seret untuk pusing, cubit atau skrol untuk zum. Ukuran dari pelan unit; perabot ialah cadangan. Semak nisbah ruang per bayi dan kedudukan pengesan asap dengan JKM dan Bomba sebelum ubah suai.</div>
+    <div class="note">Seret untuk pusing, cubit atau skrol untuk zum. Susun atur ikut pelan yang diberi; perabot dan warna ialah cadangan.</div>
   </div>
   <div id="ceil" hidden>
     <ol>
-      <li><b>A</b><span><strong>Bulkhead balut rasuk + cove LED</strong><small>Rasuk 450 mm dibalut kotak plaster, lampu strip tersorok di tepi. Casing wire lari di atasnya.</small></span></li>
-      <li><b>B</b><span><strong>Cove lampu sepanjang dinding</strong><small>L-box 300 mm di dinding kiri dan depan. Cahaya tak langsung, tak silau mata bayi yang baring.</small></span></li>
-      <li><b>C</b><span><strong>Awan terapung di ruang main</strong><small>Panel plaster bentuk awan turun 100 mm dengan LED di sekeliling, sama tema dinding.</small></span></li>
-      <li><b>D</b><span><strong>Siling bulat bilik tidur</strong><small>Cove malap 3000K dengan dimmer. Tiada lampu terus di atas katil bayi.</small></span></li>
-      <li><b>E</b><span><strong>Panel akses 600 × 600</strong><small>Dekat pintu masuk dan atas DB, senang tukang buka untuk wiring dan aircond.</small></span></li>
+      <li><b>A</b><span><strong>Bulkhead balut rasuk + cove LED</strong><small>Rasuk dibalut kotak plaster dengan lampu strip tersorok. Wire lari di atasnya.</small></span></li>
+      <li><b>B</b><span><strong>Cove lampu sepanjang dinding kiri</strong><small>Cahaya tak langsung, tak silau mata anak yang baring atau tidur.</small></span></li>
+      <li><b>C</b><span><strong>Awan terapung, zon 1–2 tahun</strong><small>Panel plaster bentuk awan dengan LED di keliling, atas mat aktiviti.</small></span></li>
+      <li><b>D</b><span><strong>Siling bulat, bilik tidur</strong><small>Cove malap 3000K dengan dimmer. Tiada lampu terus atas katil.</small></span></li>
+      <li><b>E</b><span><strong>Panel akses di lorong</strong><small>600 × 600 mm, senang buka untuk wiring dan aircond tanpa ganggu bilik.</small></span></li>
+      <li><b>F</b><span><strong>Awan kedua, zon 3–4 tahun</strong><small>Sama tema, atas meja aktiviti tengah.</small></span></li>
     </ol>
     <dl class="spec">
-      <dt>Bahan</dt><dd>Gypsum board 9 mm, rangka besi galvanis</dd>
+      <dt>Bahan</dt><dd>Gypsum board 9 mm, rangka besi galvanis; bilik air guna papan kalis lembap</dd>
       <dt>Aras siling</dt><dd>±2.55 m (void ±150 mm bawah slab 2.7 m)</dd>
       <dt>Bawah bulkhead</dt><dd>±2.2 m, ikut bawah rasuk</dd>
-      <dt>Lampu</dt><dd>Downlight 4000K ruang main & susu; 3000K bilik tidur</dd>
-      <dt>Lain</dt><dd>Point pengesan asap, CCTV, lampu kecemasan dan aircond dirancang sekali masa buat siling</dd>
+      <dt>Lampu</dt><dd>Downlight 4000K zon aktiviti; 3000K bilik tidur & isolasi</dd>
+      <dt>Lain</dt><dd>Rancang point pengesan asap, CCTV, lampu kecemasan dan aircond sekali masa buat siling</dd>
     </dl>
   </div>
   </div>
@@ -93,7 +99,8 @@ li small{color:var(--mute);font-size:13px}
 {
 const stage=document.getElementById('stage');
 document.getElementById('load').remove();
-const W=7.32,L=21.34,H=2.7,CH=2.55,CX=4.6,t=.15;
+const W=7.32,L=21.34,H=2.7,CH=2.55,t=.12,DADO=1.1;
+const CX=5.35,ZP=4.2,BX=3.8; // stair core line, 3-4 zone partition, bedroom glass line
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -107,7 +114,7 @@ const root=new THREE.Group();root.position.set(-W/2,0,-L/2);scene.add(root);
 scene.add(new THREE.HemisphereLight(0xfff6e8,0x8a7f6c,.5));
 const sun=new THREE.DirectionalLight(0xfff1dc,.65);sun.position.set(6,12,9);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:1,far:40});sun.shadow.bias=-.0005;scene.add(sun);
-[[-1,2.3,7],[-1,2.3,0],[-1,2.3,-7]].forEach(p=>{const l=new THREE.PointLight(0xffdcae,.22,9);l.position.set(...p);scene.add(l)});
+[[-1.5,2.3,8],[-1.5,2.3,0],[-1.5,2.3,-8],[1.8,2.3,8]].forEach(p=>{const l=new THREE.PointLight(0xffdcae,.22,9);l.position.set(...p);scene.add(l)});
 
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o));
 function plankTex(){const c=document.createElement('canvas');c.width=512;c.height=512;const g=c.getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
@@ -115,11 +122,13 @@ function plankTex(){const c=document.createElement('canvas');c.width=512;c.heigh
     for(let j=0;j<6;j++){g.strokeStyle=`hsla(30,30%,45%,${.05+r()*.05})`;g.beginPath();const yy=y+4+r()*24;g.moveTo(x,yy);g.bezierCurveTo(x+w*.3,yy+r()*4-2,x+w*.6,yy+r()*4-2,x+w,yy);g.stroke()}
     g.fillStyle='#0000001a';g.fillRect(x,y,2,32);x+=w}g.fillStyle='#0000001e';g.fillRect(0,y,512,1)}
   const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,9);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;return tx}
-const mFloor=M(0xffffff,{map:plankTex(),roughness:.55});
-const mWall=M(0xfbf2e2,{roughness:.95}),mCeil=M(0xfdf8f0,{roughness:.95,emissive:0xfff3e2,emissiveIntensity:.28}),mSage=M(0xa3b47f),mPur=M(0x8a5ca8),mOr=M(0xf39a1e),mLil=M(0xc9b1dc);
-const mWood=M(0xcfa274,{roughness:.55}),mWhite=M(0xfbfaf7,{roughness:.4}),mBlack=M(0x2a2a2c,{roughness:.4,metalness:.4}),mCream=M(0xf3e7d3,{roughness:1}),mGrey=M(0xb9bcc0,{roughness:.3,metalness:.3});
+function tileTex(){const c=document.createElement('canvas');c.width=256;c.height=256;const g=c.getContext('2d');g.fillStyle='#dfe9ee';g.fillRect(0,0,256,256);g.strokeStyle='#b9c8d0';g.lineWidth=3;for(let i=0;i<=256;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.moveTo(0,i);g.lineTo(256,i);g.stroke()}
+  const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(4,4);tx.encoding=THREE.sRGBEncoding;return tx}
+const mFloor=M(0xffffff,{map:plankTex(),roughness:.55}),mTile=M(0xffffff,{map:tileTex(),roughness:.3});
+const mWall=M(0xfbf2e2,{roughness:.95}),mCeil=M(0xfdf8f0,{roughness:.95,emissive:0xfff3e2,emissiveIntensity:.28}),mSage=M(0xa3b47f),mPur=M(0x8a5ca8),mOr=M(0xf39a1e),mLil=M(0xc9b1dc),mPink=M(0xf4c6d2,{roughness:1});
+const mWood=M(0xcfa274,{roughness:.55}),mWhite=M(0xfbfaf7,{roughness:.4}),mBlack=M(0x2a2a2c,{roughness:.4,metalness:.4}),mCream=M(0xf3e7d3,{roughness:1}),mGrey=M(0xb9bcc0,{roughness:.3,metalness:.3}),mWetWall=M(0xeef3f5,{roughness:.4}),mRed=M(0xd33a2c,{roughness:.4});
 const mGlass=new THREE.MeshPhysicalMaterial({color:0xe6f0ea,transparent:true,opacity:.2,roughness:.05,side:THREE.DoubleSide,depthWrite:false});
-const mLed=M(0xffd08a,{emissive:0xffc070,emissiveIntensity:2.2,side:THREE.DoubleSide}),mDown=M(0xffffff,{emissive:0xfff4e0,emissiveIntensity:1.6}),mGreen=M(0x5c8a4e,{roughness:.9}),mGreen2=M(0x7aa95f,{roughness:.9}),mMirror=M(0xd3e0e8,{metalness:.25,roughness:.12});
+const mLed=M(0xffd08a,{emissive:0xffc070,emissiveIntensity:2.2,side:THREE.DoubleSide}),mDown=M(0xffffff,{emissive:0xfff4e0,emissiveIntensity:1.6}),mGreen=M(0x5c8a4e,{roughness:.9}),mGreen2=M(0x7aa95f,{roughness:.9}),mDoor=M(0xf4ede2,{roughness:.6});
 
 function box(w,h,d,m,x,y,z,p=root){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x+w/2,y+h/2,z+d/2);b.castShadow=b.receiveShadow=true;p.add(b);return b}
 function cyl(r,h,m,x,y,z,r2=r,p=root){const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r2,h,24),m);c.position.set(x,y+h/2,z);c.castShadow=c.receiveShadow=true;p.add(c);return c}
@@ -128,99 +137,102 @@ function arch(w,h){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,h-w/
 function cloud(sc){const s=new THREE.Shape();s.moveTo(-1.35*sc,-.35*sc);s.absarc(-1*sc,0,.42*sc,Math.PI*1.1,Math.PI*.4,true);
   s.absarc(-.3*sc,.38*sc,.55*sc,Math.PI*.95,Math.PI*.1,true);s.absarc(.55*sc,.25*sc,.5*sc,Math.PI*.8,-Math.PI*.05,true);s.absarc(1.05*sc,-.1*sc,.38*sc,Math.PI*.5,-Math.PI*.5,true);s.lineTo(-1.1*sc,-.48*sc);s.absarc(-1*sc,-.1*sc,.4*sc,-Math.PI*.6,-Math.PI*.95,true);return s}
 
+// walls with door gaps; dado wraps both faces (sage) unless wet
+function seg(a,b,gaps){const out=[];let p=a;gaps.slice().sort((u,v)=>u[0]-v[0]).forEach(([g0,g1])=>{if(g0>p)out.push([p,g0]);p=g1});if(b>p)out.push([p,b]);return out}
+function wallZ(z,x0,x1,gaps=[],o={}){const m=o.wet?mWetWall:mWall;seg(x0,x1,gaps).forEach(([a,b])=>{box(b-a,H,t,m,a,0,z-t/2);if(!o.wet&&!o.noDado)box(b-a,DADO,t+.02,mSage,a,0,z-t/2-.01)});gaps.forEach(([a,b])=>box(b-a,H-2.1,t,m,a,2.1,z-t/2))}
+function wallX(x,z0,z1,gaps=[],o={}){const m=o.wet?mWetWall:mWall;seg(z0,z1,gaps).forEach(([a,b])=>{box(t,H,b-a,m,x-t/2,0,a);if(!o.wet&&!o.noDado)box(t+.02,DADO,b-a,mSage,x-t/2-.01,0,a)});gaps.forEach(([a,b])=>box(t,H-2.1,b-a,m,x-t/2,2.1,a))}
+function leaf(x,z,axis,ang,w=.85){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ang;root.add(g);axis==='x'?box(w,2.08,.04,mDoor,0,0,-.02,g):box(.04,2.08,w,mDoor,-.02,0,0,g)}
+
 // floor + shell
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,L),mFloor);floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,L/2);floor.receiveShadow=true;root.add(floor);
-box(t,H,L,mWall,-t,0,0);box(t,H,L,mWall,W,0,0);
+const tile=(x0,z0,x1,z1)=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),mTile);p.rotation.x=-Math.PI/2;p.position.set((x0+x1)/2,.004,(z0+z1)/2);p.receiveShadow=true;root.add(p)};
+tile(2.8,0,W,4.25);
+box(.15,H,L,mWall,-.15,0,0);box(.15,H,L,mWall,W,0,0);
+box(.02,DADO,L-4.4,mSage,0,0,4.25);box(.02,DADO,L-16.5,mSage,W-.02,0,16.45);
 const outside=[];
-function winWall(z,x0,x1,sill,head,dir){
-  box(x0,H,t,mWall,0,0,z);box(W-x1,H,t,mWall,x1,0,z);box(x1-x0,sill,t,mWall,x0,0,z);box(x1-x0,H-head,t,mWall,x0,head,z);
-  const g=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,head-sill),mGlass);g.position.set((x0+x1)/2,(sill+head)/2,z+t/2);root.add(g);
-  [x0,x0+(x1-x0)*.28,x1-(x1-x0)*.28,x1-.05].forEach(x=>box(.05,head-sill,t*.6,mBlack,x,sill,z+t*.2));
-  box(x1-x0,.05,t*.6,mBlack,x0,sill,z+t*.2);box(x1-x0,.05,t*.6,mBlack,x0,head-.05,z+t*.2);
+function winWall(z,x0,x1,sill,head,dir){const T=.15;
+  box(x0,H,T,mWall,0,0,z);box(W-x1,H,T,mWall,x1,0,z);box(x1-x0,sill,T,mWall,x0,0,z);box(x1-x0,H-head,T,mWall,x0,head,z);
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,head-sill),mGlass);g.position.set((x0+x1)/2,(sill+head)/2,z+T/2);root.add(g);
+  [x0,x0+(x1-x0)*.28,x1-(x1-x0)*.28,x1-.05].forEach(x=>box(.05,head-sill,T*.6,mBlack,x,sill,z+T*.2));
+  box(x1-x0,.05,T*.6,mBlack,x0,sill,z+T*.2);box(x1-x0,.05,T*.6,mBlack,x0,head-.05,z+T*.2);
   const c=document.createElement('canvas');c.width=256;c.height=128;const gx=c.getContext('2d');const gr=gx.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#d6e8ea');gr.addColorStop(1,'#eef3ea');gx.fillStyle=gr;gx.fillRect(0,0,256,128);
-  let s=dir>0?3:11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<70;i++){gx.fillStyle=`hsl(${95+r()*30},${35+r()*25}%,${32+r()*25}%)`;gx.beginPath();gx.arc(r()*256,40+r()*90,10+r()*22,0,7);gx.fill()}
+  let s=dir>0?3:11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<70;i++){gx.fillStyle=`hsl(${95+r()*30},${30+r()*20}%,${40+r()*22}%)`;gx.beginPath();gx.arc(r()*256,40+r()*90,10+r()*22,0,7);gx.fill()}
   const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;
   const o=new THREE.Mesh(new THREE.PlaneGeometry(14,7),new THREE.MeshBasicMaterial({map:tx}));o.position.set(W/2,1.5,z+(dir>0?4:-4));if(dir>0)o.rotation.y=Math.PI;root.add(o);outside.push(o)}
-winWall(L-t,1.2,6.1,.9,2.4,1);winWall(0,.9,4.1,.9,2.3,-1);
+winWall(L-.15,.5,6.6,.9,2.4,1);winWall(-.15,.5,2.3,1.15,2.2,-1);
+box(6.1,.9,.02,mSage,.5,0,L-.17);
 
-// stair + toilet core (existing)
-const mDoor=M(0x34363c,{roughness:.5}),DOORS=[3.0,9.9,15.9];
-let zc=.9;DOORS.forEach(d=>{box(t,H,d-zc,mWall,CX,0,zc);box(t,H-2.1,.9,mWall,CX,2.1,d);const dr=box(.04,2.1,.9,mDoor,CX-.02,0,d);dr.geometry.translate(0,0,.45);dr.position.z-=.45;dr.position.x-=.04;dr.rotation.y=-.9;zc=d+.9});box(t,H,17-zc,mWall,CX,0,zc);
-[17,3.8,10.2,.9].forEach(z=>box(W-CX,H,t,mWall,CX,0,z));
-box(W-CX,.01,2.9,M(0xe6e8ea,{roughness:.3}),CX,.005,.9);
-[[5.1,1.4],[6.4,1.4]].forEach(([x,z])=>{cyl(.2,.4,mWhite,x+.2,0,z+.25);box(.4,.4,.18,mWhite,x,.3,z-.05)});
-function stair(z0,z1,up){const n=16,run=(z1-z0)/n;for(let i=0;i<n;i++){const h=(i+1)*(3.15/n),zz=up?z0+i*run:z1-(i+1)*run;box(1.15,Math.min(h,H-.05),run,M(0xd7d2c8),CX+.15,0,zz)}box(.05,H,z1-z0,mWall,CX+1.35,0,z0)}
-stair(4.2,9.8,true);stair(10.5,16.4,false);
-
-// wall finish: sage dado with cloud tops, as in the reference photos
-const DADO=1.1;
-function dadoX(x,z0,z1){if(z1-z0<.05)return;box(.02,DADO,z1-z0,mSage,x,0,z0);box(.03,.07,z1-z0,mWhite,x,0,z0)}
-dadoX(0,.15,L-t);
-[[.9,DOORS[0]],[DOORS[0]+.9,DOORS[1]],[DOORS[1]+.9,DOORS[2]],[DOORS[2]+.9,17]].forEach(([a,b])=>dadoX(CX-.02,a,b));
-dadoX(W-.02,17.15,L-t);
-let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-for(let z=.8;z<L-.6;z+=1.6+rnd()*1.2){const r=.3+rnd()*.3;const c=new THREE.Mesh(new THREE.CircleGeometry(r,28,0,Math.PI),mSage);c.position.set(.025,DADO,z);c.rotation.y=Math.PI/2;root.add(c)}
-box(W-CX,H,.02,mSage,CX,0,17.15);
-box(1.2,DADO,.02,mSage,0,0,L-t-.02);box(W-6.1,DADO,.02,mSage,6.1,0,L-t-.02);box(4.9,.9,.02,mSage,1.2,0,L-t-.02);
-// arches + leaves on right wall of play zone
-flat(arch(.95,1.95),mOr,W-.03,0,19.2,-Math.PI/2);flat(arch(.7,1.3),mPur,W-.04,0,18.5,-Math.PI/2);
-[[20.4,.9],[17.6,1.3]].forEach(([z,y])=>{box(.02,.75,.05,mOr,W-.04,y,z);[.15,.35,.55].forEach(dy=>[-1,1].forEach(d=>{const e=new THREE.Mesh(new THREE.CircleGeometry(.1,16),mOr);e.scale.set(1,.45,1);e.position.set(W-.05,y+dy+.05,z+.025+d*.11);e.rotation.set(0,-Math.PI/2,d*.6);root.add(e)}))});
-flat(cloud(.32),mPur,.035,1.85,19.9,Math.PI/2);flat(cloud(.22),mLil,.035,1.7,12.6,Math.PI/2);flat(cloud(.25),mPur,CX-.035,1.75,7.2,-Math.PI/2);
-// wood slats beside the entry door + sign
-for(let i=0;i<7;i++)box(.035,H-.15,.04,mWood,CX-.06,0,16.82+i*.025);
-for(let i=0;i<6;i++)box(.04,H-.15,.035,mWood,CX+.06+i*.065,0,17.17);
-const sg=document.createElement('canvas');sg.width=640;sg.height=420;const g2=sg.getContext('2d');
-const st=new THREE.CanvasTexture(sg);st.encoding=THREE.sRGBEncoding;
+// ---- rooms from the plan ----
+// pantry (x0..2.8, z0..2.9) + safety gate
+wallX(2.8,0,4.25,[],{wet:true});wallZ(2.9,0,1.9,[],{noDado:true});
+box(2.65,.88,.6,mWood,.15,0,.02);box(.6,.88,1.9,mWood,0,0,.62);box(2.65,.04,.62,mWhite,.15,.88,0);box(.62,.04,1.9,mWhite,0,.88,.62);
+box(.5,.03,.38,mGrey,1.0,.9,.12);box(.03,.28,.03,mGrey,1.24,.92,.06);box(.46,.03,.5,mBlack,.07,.92,1.5);
+[[.3,1.62],[.3,1.86]].forEach(([x,z])=>cyl(.08,.01,mGrey,x,.95,z));
+box(2.65,.6,.34,mWhite,.15,1.55,0);box(.66,1.8,.62,mWhite,2.12,0,2.25-.02).position.z=2.6;
+for(let i=0;i<9;i++)box(.03,.85,.03,mWhite,1.95+i*.1,0,2.88);box(.9,.04,.05,mWhite,1.9,.85,2.87);box(.9,.04,.05,mWhite,1.9,.05,2.87);
+// isolation room (x0..1.9, z2.9..5.6)
+wallX(1.9,2.9,5.6,[[4.5,5.35]]);wallZ(5.6,0,1.9);leaf(1.9,4.5,'z',-1.1);
+box(1.3,.35,.75,mWhite,.08,0,3.05);box(1.24,.14,.7,M(0xdbe8f0),.11,.35,3.07);box(.05,.6,.75,mWhite,.08,0,3.05);
+box(.32,.4,.14,mWhite,.02,1.3,4.95);box(.02,.2,.06,M(0x2f9e4b),.0,1.4,5.02);box(.02,.06,.2,M(0x2f9e4b),.0,1.47,4.95);
+cyl(.2,.42,mLil,1.4,0,4.6);
+// bath + changing (x2.8..5.35, z0..4.25)
+wallZ(4.25,2.8,CX,[[4.45,5.25]],{wet:true});wallX(CX,0,4.25,[[2.3,3.1]],{wet:true});leaf(4.45,4.25,'x',.9);
+box(.85,.9,.7,mWhite,2.9,0,.05);box(.8,.08,.6,mSage,2.92,.9,.1);box(.8,.15,.04,mWhite,2.92,.9,.1);
+box(.6,.82,.48,mWhite,4.3,0,.02);cyl(.18,.06,mGrey,4.6,.82,.25,.15);box(.6,.75,.02,M(0xd3e0e8,{metalness:.25,roughness:.12}),4.3,1.15,.0);
+box(1.3,.55,.45,mWhite,2.95,0,3.72);[3.3,3.9].forEach(x=>cyl(.16,.05,mGrey,x,.55,3.95,.13));
+box(.9,.3,.35,mWood,3.05,1.3,.0);for(let j=0;j<3;j++)box(.26,.22,.3,[mOr,mLil,mSage][j],3.08+j*.29,1.33,.03);
+// toilets (x5.35..7.32, z0..4.25)
+wallZ(4.25,CX,W,[],{wet:true});box(W-CX,H,.8,M(0xece6dc),CX,0,0);
+[[5.85,1.1],[6.75,1.1]].forEach(([x,z])=>{cyl(.17,.36,mWhite,x,0,z);box(.36,.36,.16,mWhite,x-.18,.28,z-.33)});
+box(.05,1.8,1.1,mWetWall,6.3,0,.8);box(.05,1.8,1.1,mWetWall,5.4,0,.8);
+box(.5,.7,.4,mWhite,6.75,0,3.75);
+// stair core (x5.35..7.32, z4.25..16.4)
+wallX(CX,4.25,16.4,[[9.45,10.35],[15.4,16.3]],{noDado:false});wallZ(10.5,CX,W,[],{noDado:true});wallZ(16.4,CX,W,[],{noDado:true});
+leaf(CX,10.35,'z',Math.PI+.9);leaf(CX,16.3,'z',Math.PI+.9);
+function stair(z0,z1,up){const n=16,run=(z1-z0-1.2)/n;for(let i=0;i<n;i++){const h=(i+1)*(3.15/n),zz=up?z0+i*run:z1-1.2-(i+1)*run+run;box(.95,Math.min(h,H-.05),run,M(0xd7d2c8),CX+.1,0,up?zz:z0+(n-1-i)*run)}box(.04,.04,z1-z0-1.2,mBlack,CX+1.05,1.0,z0)}
+stair(4.3,10.4,true);stair(10.55,16.35,true);
+[[7.1,8.4],[7.1,14.3]].forEach(([x,z])=>{cyl(.08,.5,mRed,x,.1,z);box(.06,.3,.36,mWhite,W-.06,1.3,z+.5);box(.02,.16,.05,mRed,W-.075,1.37,z+.65);box(.02,.05,.16,mRed,W-.075,1.42,z+.6)});
+// 3-4 zone (x0..4.2, z5.6..14.0)
+wallZ(5.6,1.9,ZP,[[3.35,4.15]]);leaf(3.35,5.6,'x',1.0);
+wallX(ZP,5.6,14.0);wallZ(14.0,0,ZP,[[2.95,3.75]]);leaf(2.95,14.0,'x',-1.0);
+for(let k=0;k<3;k++){const z0=5.8+k*2.65;box(.05,1.25,2.55,mWood,0,0,z0);box(.6,.04,2.55,mWood,0,1.21,z0);box(.6,.04,2.55,mWood,0,0,z0);[0,1.255,2.51].forEach(dz=>box(.6,1.25,.04,mWood,0,0,z0+dz));
+  for(let r=0;r<2;r++)for(let j=0;j<4;j++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.5,20),[mLil,mSage,mPink,mOr][(j+r+k)%4]);c.rotation.z=Math.PI/2;c.position.set(.32,.25+r*.55,z0+.35+j*.62);c.castShadow=true;root.add(c)}
+  box(.62,.03,2.55,mWhite,0,.54,z0)}
+function ktable(x,z,w,d){box(w,.04,d,mWhite,x,.5,z);[[x+.04,z+.04],[x+w-.08,z+.04],[x+.04,z+d-.08],[x+w-.08,z+d-.08]].forEach(([a,b])=>box(.04,.5,.04,mWood,a,0,b))}
+function kchair(x,z,ry,m){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;root.add(g);box(.3,.04,.3,m,-.15,.28,-.15,g);box(.3,.3,.04,m,-.15,.32,.11,g);[[-.14,-.14],[.11,-.14],[-.14,.11],[.11,.11]].forEach(([a,b])=>box(.03,.28,.03,mWood,a,0,b,g))}
+ktable(3.4,6.4,.6,1.2);[[3.15,6.75,-Math.PI/2],[3.15,7.3,-Math.PI/2]].forEach(([x,z,r],i)=>kchair(x,z,r,i?mPur:mOr));
+ktable(2.0,9.2,1.1,1.3);[[1.75,9.55],[1.75,10.15],[3.35,9.55],[3.35,10.15]].forEach(([x,z],i)=>kchair(x,z,x<2?-Math.PI/2:Math.PI/2,[mOr,mPur,mSage,mLil][i]));
+ktable(1.9,12.6,1.5,.75);[[2.2,12.3,Math.PI],[2.9,12.3,Math.PI],[1.65,12.97,-Math.PI/2],[3.65,12.97,Math.PI/2],[2.3,13.65,0],[3.0,13.65,0]].forEach(([x,z,r],i)=>kchair(x,z,r,[mOr,mPur,mSage,mLil][i%4]));
+// bedroom 1-2 (x0..3.8, z14..21.2): half wall + glass toward activity zone
+function glassX(x,z0,z1,gaps){seg(z0,z1,gaps).forEach(([p,q])=>{box(.1,1.0,q-p,mSage,x-.05,0,p);const g=new THREE.Mesh(new THREE.PlaneGeometry(q-p,CH-1),mGlass);g.rotation.y=Math.PI/2;g.position.set(x,1+(CH-1)/2,(p+q)/2);root.add(g);box(.12,.04,q-p,mWhite,x-.06,1.0,p)});
+  gaps.forEach(([a,b])=>{const g=new THREE.Mesh(new THREE.PlaneGeometry(b-a,2.1),mGlass);g.rotation.y=Math.PI/2;g.position.set(x+.02,1.05,(a+b)/2);root.add(g);box(.05,2.1,.04,mWhite,x-.025,0,a);box(.05,2.1,.04,mWhite,x-.025,0,b-.04);box(.05,.4,.03,mGrey,x+.03,.95,b-.15)})}
+wallX(BX,14.0,14.6);glassX(BX,14.6,L-.15,[[15.4,16.3]]);
+function cot(x,z,c){const w=1.1,d=.64;box(w,.06,d,mWhite,x,.32,z);box(w-.07,.1,d-.06,M(0xf7f1e6),x+.035,.38,z+.03);box(w-.07,.04,d-.06,c,x+.035,.48,z+.03);
+  [x,x+w-.04].forEach(a=>box(.04,.9,d,mWood,a,0,z));[z,z+d-.04].forEach(b=>{box(w,.04,.04,mWood,x,.86,b);for(let i=1;i<10;i++)box(.022,.48,.022,mWhite,x+i*.105,.38,b+.008)})}
+cot(.2,14.25,mLil);[15.55,16.75,17.95,19.15].forEach((z,i)=>{cot(.2,z,[mSage,mLil][i%2]);cot(2.45,z,[mOr,mSage][i%2])});
+flat(cloud(.2),mLil,.035,1.75,17.2,Math.PI/2);
+// activity zone 1-2 (x3.8..7.32, z16.4..21.2)
+const mats=[mPink,mLil,M(0xfde3c0,{roughness:1}),mSage];
+for(let i=0;i<3;i++)for(let j=0;j<4;j++)box(.56,.04,.56,mats[(i+j)%4],5.35+i*.56,0,18.2+j*.56);
+box(.5,.25,.5,mPur,4.2,0,18.0);box(.5,.45,.5,mOr,4.2,0,18.5);const rp=box(.8,.06,.5,mLil,4.7,.15,18.5);rp.rotation.z=-.35;
+cyl(.3,.22,mOr,4.5,0,20.3);cyl(.22,.3,mSage,6.7,0,17.2);
+[[5.6,18.5,mOr],[6.1,19.3,mPur],[6.5,18.7,M(0x6fb7d9)],[5.8,19.9,mSage]].forEach(([x,z,m],i)=>{i%2?cyl(.09,.18,m,x,.04,z):box(.18,.18,.18,m,x,.04,z)});
+const bear=new THREE.Group();bear.position.set(6.5,.04,20.0);root.add(bear);const mB=M(0xc99366);[[0,.16,0,.16],[0,.4,0,.12],[-.09,.5,0,.05],[.09,.5,0,.05]].forEach(([x,y,z,r])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mB);s.position.set(x,y,z);s.castShadow=true;bear.add(s)});
+box(2.6,.45,.36,mWood,3.95,0,L-.15-.38);for(let i=0;i<4;i++)box(.55,.28,.3,mWhite,4.05+i*.63,.08,L-.15-.34);
+const plant=(x,z,s=1)=>{cyl(.2*s,.4*s,mWhite,x,0,z,.16*s);for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry((.24+i*.03)*s,1),i%2?mGreen:mGreen2);b.position.set(x+Math.sin(i*2.4)*.13*s,(.62+i*.16)*s,z+Math.cos(i*2.4)*.13*s);b.castShadow=true;root.add(b)}};
+plant(7.0,20.8);
+flat(arch(.95,1.95),mOr,W-.03,0,19.4,-Math.PI/2);flat(arch(.7,1.3),mPur,W-.04,0,18.7,-Math.PI/2);
+[[20.6,.9],[17.5,1.3]].forEach(([z,y])=>{box(.02,.75,.05,mOr,W-.04,y,z);[.15,.35,.55].forEach(dy=>[-1,1].forEach(d=>{const e=new THREE.Mesh(new THREE.CircleGeometry(.1,16),mOr);e.scale.set(1,.45,1);e.position.set(W-.05,y+dy+.05,z+.025+d*.11);e.rotation.set(0,-Math.PI/2,d*.6);root.add(e)}))});
+// sign on stair core front face
+box(W-CX,H,.02,mSage,CX,0,16.47);for(let i=0;i<6;i++)box(.04,H-.15,.035,mWood,CX+.04+i*.065,0,16.49);
+const sg=document.createElement('canvas');sg.width=640;sg.height=420;const g2=sg.getContext('2d');const st=new THREE.CanvasTexture(sg);st.encoding=THREE.sRGBEncoding;
 function drawSign(f){g2.clearRect(0,0,640,420);g2.strokeStyle='#f39a1e';g2.lineWidth=18;g2.lineJoin='round';g2.beginPath();g2.moveTo(170,150);g2.lineTo(320,40);g2.lineTo(470,150);g2.stroke();
   g2.fillStyle='#fff';g2.textAlign='center';g2.font=`700 92px ${f}`;g2.fillText('House of Baby',320,250);
   g2.fillStyle='#f39a1e';g2.beginPath();g2.roundRect?g2.roundRect(110,290,420,70,35):g2.rect(110,290,420,70);g2.fill();g2.fillStyle='#fff';g2.font=`600 38px ${f}`;g2.fillText('Little Khafi Child Care',320,338);st.needsUpdate=true}
-drawSign('sans-serif');
-const sm=new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.38),new THREE.MeshBasicMaterial({map:st,transparent:true}));sm.position.set(6.1,1.5,17.19);root.add(sm);
-document.fonts&&document.fonts.load('700 40px Fredoka').then(()=>drawSign('Fredoka,sans-serif')).catch(()=>{});
-
-function plant(x,z,s=1){cyl(.2*s,.4*s,mWhite,x,0,z,.16*s);for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry((.24+i*.03)*s,1),i%2?mGreen:mGreen2);b.position.set(x+Math.sin(i*2.4)*.13*s,(.62+i*.16)*s,z+Math.cos(i*2.4)*.13*s);b.castShadow=true;root.add(b)}}
-
-// zone 1: play + tummy time (z 17..21.2)
-const matC=[mSage,mCream,mLil,M(0xf7cf9a,{roughness:1})];
-for(let i=0;i<6;i++)for(let j=0;j<4;j++)box(.6,.03,.6,matC[(i+j*2)%4],.5+i*.6,0,18.1+j*.6);
-box(4.7,.45,.38,mWood,1.3,0,L-t-.4);for(let i=0;i<6;i++)box(.6,.28,.3,mWhite,1.42+i*.76,.08,L-t-.36);
-plant(.7,L-.55);plant(6.6,L-.55);
-box(.03,.55,2.0,mMirror,.03,.15,18.4);box(.06,.04,2.0,mWood,.03,.55,18.4);
-box(.9,.25,.6,mPur,5.0,0,18.4);box(.6,.5,.6,mOr,5.9,0,18.4);const rp=box(.9,.06,.6,mLil,5.0,.2,19.1);rp.rotation.z=.32;box(.6,.25,.6,mSage,5.9,0,19.1);
-cyl(.35,.25,mOr,3.6,0,17.6);cyl(.3,.2,mLil,1.0,0,17.6);
-[[2.3,17.5],[2.9,17.5]].forEach(([x,z],i)=>{box(.4,.15,.6,i?mPur:mSage,x-.2,.05,z-.3);box(.4,.25,.05,i?mPur:mSage,x-.2,.15,z+.25).rotation.x=-.5});
-
-// lobby strip by entry door: shoe + bag cubbies
-box(.38,1.05,1.25,mWood,0,0,15.75);for(let k=0;k<3;k++)for(let j=0;j<3;j++)box(.02,.28,.36,[mOr,mLil,mSage][(k+j)%3],.37,.08+k*.33,15.8+j*.4);
-cyl(.4,.01,M(0xe3d5bd),3.9,0,16.4);
-
-// zone 2: sleep room (x 0..3.6, z 10.8..15.6), half wall + glass
-function glassWall(ax,a0,a1,fixed,door){const segs=door?[[a0,door[0]],[door[1],a1]]:[[a0,a1]];
-  segs.forEach(([p,q])=>{if(ax==='z'){box(q-p,1.0,.1,mSage,p,0,fixed-.05);const g=new THREE.Mesh(new THREE.PlaneGeometry(q-p,CH-1),mGlass);g.position.set((p+q)/2,1+(CH-1)/2,fixed);root.add(g);box(q-p,.04,.12,mWhite,p,1.0,fixed-.06)}
-    else{box(.1,1.0,q-p,mSage,fixed-.05,0,p);const g=new THREE.Mesh(new THREE.PlaneGeometry(q-p,CH-1),mGlass);g.rotation.y=Math.PI/2;g.position.set(fixed,1+(CH-1)/2,(p+q)/2);root.add(g);box(.12,.04,q-p,mWhite,fixed-.06,1.0,p)}})}
-glassWall('z',0,3.6,15.6);glassWall('z',0,3.6,10.8);glassWall('x',10.8,15.6,3.6,[12.8,13.7]);
-box(.05,CH,.05,mWhite,3.575,0,12.775);box(.05,CH,.05,mWhite,3.575,0,13.675);
-function cot(x,z,c){box(1.25,.06,.66,mWhite,x,.32,z);box(1.18,.1,.6,M(0xf7f1e6),x+.035,.38,z+.03);box(1.18,.05,.6,c,x+.035,.48,z+.03);
-  [x,x+1.21].forEach(a=>box(.04,.92,.66,mWood,a,0,z));
-  [z,z+.62].forEach(b=>{box(1.25,.04,.04,mWood,x,.88,b);for(let i=1;i<12;i++)box(.025,.5,.025,mWhite,x+i*.104,.38,b+.008)})}
-[11.05,12.15,13.25,14.35].forEach((z,i)=>{cot(.15,z,[mLil,mSage][i%2]);cot(2.0,z,[mSage,mOr][i%2])});
-
-// zone 3: milk prep + feeding (z 4.4..10.8)
-box(.62,.88,3.0,mWood,0,0,4.6);box(.66,.04,3.0,mWhite,0,.88,4.6);box(.38,.02,.5,mGrey,.12,.9,5.1);box(.03,.25,.03,mGrey,.06,.92,5.33);
-box(.25,.3,.25,mWhite,.2,.92,6.0);box(.25,.25,.2,mWhite,.2,.92,6.5);box(.35,.6,2.6,mWhite,0,1.55,4.8);box(.66,1.75,.66,mWhite,0,0,7.75);
-box(.03,.55,3.0,M(0xf6e0c4),.02,.92,4.6);
-cyl(.5,.03,mWhite,2.2,.5,7.4);cyl(.05,.5,mWood,2.2,0,7.4);
-function hchair(x,z,ry,m){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;root.add(g);[[-.18,-.18],[.15,-.18],[-.18,.15],[.15,.15]].forEach(([a,b])=>box(.03,.6,.03,mWood,a,0,b,g));
-  box(.38,.06,.38,m,-.19,.6,-.19,g);box(.38,.38,.05,m,-.19,.66,.15,g);box(.36,.03,.18,mWhite,-.18,.82,-.34,g)}
-[[2.2,6.55,0],[3.05,7.4,-Math.PI/2],[2.2,8.25,Math.PI],[1.35,7.4,Math.PI/2]].forEach(([x,z,r],i)=>hchair(x,z,r,i%2?mPur:mOr));
-box(.75,.42,.7,mLil,2.4,0,4.75);box(.75,.45,.15,mLil,2.4,.42,4.6);box(.15,.6,.7,mLil,2.3,0,4.75);box(.15,.6,.7,mLil,3.15,0,4.75);
-box(3.4,H,t,mWall,0,0,4.25);box(3.4,DADO,.02,mSage,0,0,4.42);
-
-// zone 4: diaper change + bath (z 0.15..4.25)
-box(.75,.9,2.6,mWhite,0,0,.7);box(.7,.08,1.4,mSage,.02,.9,.75);box(.7,.12,.05,mWhite,.02,.9,.7);box(.7,.12,.05,mWhite,.02,.9,2.1);
-cyl(.26,.12,mGrey,.38,.9,2.75,.22);box(.03,.3,.03,mGrey,.06,.92,2.74);
-box(.34,.03,2.6,mWood,0,1.33,.7);box(.34,.03,2.6,mWood,0,1.63,.7);for(let k=0;k<2;k++)for(let j=0;j<6;j++)box(.28,.22,.3,[mOr,mLil,mSage][(k+j)%3],.03,1.36+k*.3,.75+j*.42);
-cyl(.22,.5,mCream,2.9,0,1.0);plant(3.1,.5,.8);
+drawSign('sans-serif');document.fonts&&document.fonts.load('700 40px Fredoka').then(()=>drawSign('Fredoka,sans-serif')).catch(()=>{});
+const sm=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.05),new THREE.MeshBasicMaterial({map:st,transparent:true}));sm.position.set(6.55,1.55,16.5);root.add(sm);
+// corridor wall shapes
+flat(cloud(.22),mPur,ZP+.075,1.8,8.0,Math.PI/2);flat(cloud(.18),mLil,ZP+.075,1.65,12.4,Math.PI/2);flat(cloud(.25),mPur,.035,1.85,9.6,Math.PI/2);
 
 // plaster ceiling (hides wiring)
 const ceil=new THREE.Group();root.add(ceil);
@@ -228,25 +240,29 @@ const cbox=(w,h,d,m,x,y,z)=>box(w,h,d,m,x,y,z,ceil);
 cbox(W,.02,L,mCeil,0,CH,0);
 [5.2,15.6].forEach(z=>{const zb=z-.15;cbox(W,CH-2.22,.62,mCeil,0,2.22,zb);cbox(W,.03,.06,mLed,0,CH-.04,zb-.065);cbox(W,.03,.06,mLed,0,CH-.04,zb+.625)});
 cbox(.32,.12,L,mCeil,0,CH-.12,0);cbox(.05,.03,L,mLed,.32,CH-.04,0);
-cbox(W,.12,.3,mCeil,0,CH-.12,L-t-.3);cbox(W,.03,.05,mLed,0,CH-.04,L-t-.35);
 function raft(shape,x,z,yy){const e=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.06,bevelEnabled:false,curveSegments:24}),mCeil);e.rotation.x=Math.PI/2;e.position.set(x,yy+.06,z);ceil.add(e);
   const halo=new THREE.Mesh(new THREE.ShapeGeometry(shape,24),mLed);halo.scale.set(1.12,1.12,1);halo.rotation.x=Math.PI/2;halo.position.set(x,CH-.01,z);ceil.add(halo)}
-raft(cloud(1.0),2.8,19.3,2.44);
-const circ=new THREE.Shape();circ.absarc(0,0,1.25,0,Math.PI*2,false);raft(circ,1.8,13.2,2.46);
-[[1.0,20.6],[4.6,20.6],[4.6,18.1],[1.0,18.0],[6.6,19.2],[3.9,11.8],[3.9,14.5],[.9,6.2],[2.2,8.8],[2.2,6.0],[1.0,2.0],[2.6,3.2],[3.9,16.4],[3.9,9.7],[1.5,9.7]].forEach(([x,z])=>cyl(.08,.015,mDown,x,CH-.017,z,.08,ceil));
-cbox(.6,.012,.6,M(0xe9e1d3),3.7,CH-.014,16.6);
-[[2.2,20],[1.8,13.2],[2.2,7.4],[1.8,2.2]].forEach(([x,z])=>cyl(.06,.04,mWhite,x+.6,CH-.04,z,.06,ceil));
+raft(cloud(.6),5.55,19.0,2.44);raft(cloud(.62),2.2,10.0,2.44);
+const circ=new THREE.Shape();circ.absarc(0,0,1.05,0,Math.PI*2,false);raft(circ,1.9,18.0,2.46);
+[[4.7,7],[4.7,11],[4.7,13.8],[4.5,18.3],[6.6,18.3],[4.5,20.5],[6.6,20.5],[1.1,7.4],[3.0,7.4],[1.1,12.6],[3.0,12.6],[1.4,1.4],[.95,4.2],[3.6,2.0],[6.3,2.6],[3.7,5.0],[1.9,15.0]].forEach(([x,z])=>cyl(.08,.015,mDown,x,CH-.017,z,.08,ceil));
+cbox(.6,.012,.6,M(0xe9e1d3),4.45,CH-.014,12.2);
+[[5.5,18.2],[1.9,17.0],[2.2,8.4],[2.2,11.8],[4.0,1.5]].forEach(([x,z])=>cyl(.06,.04,mWhite,x+.6,CH-.04,z,.06,ceil));
 ceil.traverse(o=>{if(o.isMesh)o.castShadow=false});
 
 // tags
-const ZT=[[1,2.8,1.2,19.6],[2,1.8,1.3,13.2],[3,2.2,1.4,7.4],[4,1.8,1.4,2.2],[5,5.95,1.4,7]];
-const CT=[['A',2.0,2.3,15.6],['B',.3,2.47,13.8],['C',2.8,2.4,19.3],['D',1.8,2.42,13.2],['E',4.0,2.5,16.9]];
+const ZT=[[1,5.5,1.2,18.8],[2,1.9,1.3,17.4],[3,2.2,1.3,10.8],[4,4.75,1.4,11],[5,.95,1.3,4.3],[6,1.4,1.4,1.5],[7,3.9,1.4,2.2],[8,6.3,1.4,2.3],[9,6.3,1.6,7.6]];
+const CT=[['A',2.0,2.3,15.6],['B',.3,2.47,7.5],['C',5.55,2.4,19.0],['D',1.9,2.42,18.0],['E',4.75,2.5,12.5],['F',2.2,2.4,10.0]];
 const mk=(n,x,y,z,c)=>{const d=document.createElement('div');d.className='tag'+(c?' c':'');d.textContent=n;document.body.appendChild(d);return{d,c,v:new THREE.Vector3(x-W/2,y,z-L/2)}};
 const tags=[...ZT.map(a=>mk(...a,false)),...CT.map(a=>mk(...a,true))];
 
 // views
 const X=x=>x-W/2,Z=z=>z-L/2;
-const V={model:{p:[9,11,15],t:[0,0,1],c:false},main:{p:[X(4.3),1.55,Z(16.2)],t:[X(2.6),1.0,Z(L)],c:true},belakang:{p:[X(2.3),1.5,Z(L-.5)],t:[X(2.6),1.0,Z(9)],c:true},siling:{p:[X(2.4),.6,Z(L-.3)],t:[X(2.2),2.55,Z(16.5)],c:true},atas:{p:[0,30,.01],t:[0,0,0],c:false}};
+const V={model:{p:[7,11,16],t:[-1.8,0,.5],c:false},
+  z12:{p:[X(6.9),1.5,Z(16.8)],t:[X(4.6),.6,Z(20.4)],c:true},
+  tidur:{p:[X(3.45),1.5,Z(20.9)],t:[X(1.3),.6,Z(15.2)],c:true},
+  z34:{p:[X(3.75),1.5,Z(6.1)],t:[X(1.4),.5,Z(13)],c:true},
+  siling:{p:[X(6.9),.6,Z(16.8)],t:[X(4.4),2.55,Z(19.8)],c:true},
+  atas:{p:[-2.2,29,.01],t:[-2.2,0,0],c:false}};
 let anim=null,view='model';
 function go(k,instant){const v=V[k];view=k;ceil.visible=v.c;outside.forEach(o=>o.visible=v.c);ctl.maxPolarAngle=k==='siling'?Math.PI*.99:Math.PI*.495;
   document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));
@@ -261,7 +277,7 @@ fold.addEventListener('click',()=>{bd.hidden=!bd.hidden;fold.textContent=bd.hidd
 if(innerWidth<600){bd.hidden=true;fold.textContent='+'}
 go('model',true);
 
-function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?70:52;cam.updateProjectionMatrix()}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?70:55;cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(size);ro.observe(stage);size();
 const tmp=new THREE.Vector3();
 function loop(now){requestAnimationFrame(loop);
